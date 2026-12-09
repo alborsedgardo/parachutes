@@ -55,6 +55,18 @@ button{font:inherit}
 .show .dt{line-height:1}.show .dt b{display:block;font:400 48px "Archivo Black";color:var(--lm)}.show .dt span{font-weight:700;text-transform:uppercase;font-size:14px;color:var(--mut)}
 .show h3{font-size:22px}.show .meta{color:var(--mut);margin-top:4px}.show .meta span{white-space:nowrap}
 .show .nt{margin-top:6px;font-size:15px}
+.sl{grid-column:1/-1;margin-top:4px}
+.sl summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--pk);list-style:none;padding:0 14px;border-radius:999px;background:var(--card)}
+.sl summary::-webkit-details-marker{display:none}
+.sl summary::after{content:"▾"}.sl[open] summary::after{content:"▴"}
+.sl .sets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:16px}
+.sl h4{margin:0 0 6px;font:400 22px "Archivo Black";color:var(--lm)}
+.sl ol{list-style:none;margin:0;padding:0;counter-reset:n}
+.sl li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.sl li.s{counter-increment:n}.sl li.s::before{content:counter(n);font:400 18px "Archivo Black";color:var(--pk);text-align:right}
+.sl li.s b{font-size:18px}.sl li .x{display:block;color:var(--mut);font-size:14px}
+.sl li.a{grid-template-columns:1fr;padding-left:40px;color:var(--cy);font-size:14px;font-style:italic;font-weight:600}
+@media(max-width:600px){.sl .sets{grid-template-columns:1fr}}
 .show.past{opacity:.5}.show.past .dt b{color:var(--mut)}
 .toggle{display:flex;gap:8px;align-items:center;margin-top:14px;min-height:44px}
 @media(max-width:600px){.show{grid-template-columns:72px minmax(0,1fr)}.show .dt b{font-size:38px}.show .acts{grid-column:2}}
@@ -144,7 +156,11 @@ function renderShows(){
   if(!list.length){$('#showList').innerHTML='<div class="empty">No hay shows '+(past?'':'próximos ')+'por ahora.</div>';return}
   $('#showList').innerHTML=list.map(s=>{const d=pd(s.fecha),isP=d<t;
     const meta=[s.pueblo&&'<span>'+esc(s.pueblo)+'</span>','<span>'+DIA[d.getDay()]+' '+d.getFullYear()+'</span>',s.hora&&'<span>Show '+esc(t12(s.hora))+'</span>',s.call&&'<span>Call '+esc(t12(s.call))+'</span>'].filter(Boolean).join(' · ');
-    return '<div class="show'+(isP?' past':'')+'"><div class="dt"><b>'+d.getDate()+'</b><span>'+MES[d.getMonth()]+'</span></div><div><h3>'+esc(s.lugar)+'</h3><div class="meta">'+meta+'</div>'+(s.notas?'<div class="nt">'+esc(s.notas)+'</div>':'')+'</div><div class="acts">'+(okUrl(s.mapa)?'<a class="ic" href="'+esc(s.mapa)+'" target="_blank" rel="noopener">Mapa</a>':'')+'</div></div>'}).join('');
+    return '<div class="show'+(isP?' past':'')+'"><div class="dt"><b>'+d.getDate()+'</b><span>'+MES[d.getMonth()]+'</span></div><div><h3>'+esc(s.lugar)+'</h3><div class="meta">'+meta+'</div>'+(s.notas?'<div class="nt">'+esc(s.notas)+'</div>':'')+'</div><div class="acts">'+(okUrl(s.mapa)?'<a class="ic" href="'+esc(s.mapa)+'" target="_blank" rel="noopener">Mapa</a>':'')+'</div>'+slHtml(s,list.find(x=>pd(x.fecha)>=t)===s)+'</div>'}).join('');
+}
+function slHtml(s,open){
+  if(!Array.isArray(s.setlist)||!s.setlist.length)return'';
+  return '<details class="sl"'+(open?' open':'')+'><summary>Set list</summary><div class="sets">'+s.setlist.map(g=>'<div><h4>'+esc(g.titulo)+'</h4><ol>'+(g.items||[]).map(i=>i.cancion?'<li class="s"><div><b>'+esc(i.cancion)+'</b>'+(i.nota?'<span class="x">'+esc(i.nota)+'</span>':'')+'</div></li>':'<li class="a">'+esc(i.aviso)+'</li>').join('')+'</ol></div>').join('')+'</div></details>';
 }
 function renderSet(set){
   if(okUrl(set.playlist))$('#plLink').href=set.playlist;
