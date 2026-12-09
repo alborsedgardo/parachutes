@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Parachutes</title>
+<meta name="description" content="Shows y set de The Parachutes · Coldplay Tribute Band">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Parachutes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--bg2:#0d0d0d;--card:#1c1c1c;--ink:#f6f6f6;--mut:#b5b5b5;--pk:#ff2fa8;--lm:#c6ff3a;--cy:#3fd8ff;--line:#2c2c2c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,5vw,40px)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+button{font:inherit}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--pk);color:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:16px}
+.btn.g{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.mut{color:var(--mut)}
+.empty{padding:28px;border:2px dashed var(--line);border-radius:18px;text-align:center;color:var(--mut)}
+.ic{min-width:44px;min-height:44px;border-radius:12px;border:0;background:var(--card);color:var(--ink);font-weight:700;padding:0 14px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+/* Portada */
+.hero{position:relative;min-height:min(78vh,720px);display:grid;align-items:end;background:#000 url(img/fondo.webp) center/cover;overflow:hidden}
+.hero .ph{position:absolute;inset:0;background:url(img/banda.webp) center 30%/cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15) 0%,rgba(0,0,0,.1) 45%,rgba(0,0,0,.92) 82%,#000 100%)}
+.hero .in{position:relative;z-index:1;padding:0 max(5vw,16px) 28px;max-width:1100px;margin:0 auto;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:end}
+.logo{width:min(420px,100%);filter:drop-shadow(0 4px 18px rgba(0,0,0,.6))}
+.tag{margin:6px 0 0;color:var(--mut);font-weight:600}
+.next{background:rgba(10,10,10,.85);backdrop-filter:blur(8px);border:2px solid var(--pk);border-radius:22px;padding:20px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.next .d{text-align:center;background:var(--pk);border-radius:14px;padding:10px 14px;line-height:1}
+.next .d b{display:block;font:400 44px "Archivo Black"}.next .d span{font-weight:700;font-size:14px;text-transform:uppercase}
+.next .k{font-size:13px;color:var(--lm);font-weight:700}.next h3{font-size:24px;margin:2px 0}
+.next .cd{font-weight:700;color:var(--cy)}
+@media(max-width:760px){.hero{display:block;min-height:auto}.hero .ph{position:relative;inset:auto;height:62vw;min-height:240px}.hero::after{background:linear-gradient(180deg,transparent 30%,#000 62vw)}.hero .in{grid-template-columns:1fr;margin-top:-70px}.logo{width:min(300px,80%)}}
+
+/* Navegación */
+.nav{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.94);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px max(5vw,16px);padding-top:max(8px,env(safe-area-inset-top));overflow-x:auto;align-items:center}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;padding:10px 14px;border-radius:999px}.nav a:hover{background:var(--card)}
+.nav .inst{margin-left:auto;flex:none;min-height:40px;font-size:15px}
+
+/* Shows */
+.hd{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.show{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}
+.show .dt{line-height:1}.show .dt b{display:block;font:400 48px "Archivo Black";color:var(--lm)}.show .dt span{font-weight:700;text-transform:uppercase;font-size:14px;color:var(--mut)}
+.show h3{font-size:22px}.show .meta{color:var(--mut);margin-top:4px}.show .meta span{white-space:nowrap}
+.show .nt{margin-top:6px;font-size:15px}
+.show.past{opacity:.5}.show.past .dt b{color:var(--mut)}
+.toggle{display:flex;gap:8px;align-items:center;margin-top:14px;min-height:44px}
+@media(max-width:600px){.show{grid-template-columns:72px minmax(0,1fr)}.show .dt b{font-size:38px}.show .acts{grid-column:2}}
+
+/* Set */
+#set{background:var(--bg2)}
+.trk{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.trk .n{font:400 22px "Archivo Black";color:var(--pk);text-align:right}
+.trk h3{font:700 18px Archivo}.trk .sub{color:var(--mut);font-size:14px}
+.trk audio{width:100%;margin-top:8px;height:40px}
+@media(max-width:600px){.trk{grid-template-columns:28px minmax(0,1fr)}.trk .acts{grid-column:2}}
+
+/* Playlist */
+.pl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:linear-gradient(120deg,#1db954 0%,#0f7a3a 100%);border-radius:24px;padding:28px;color:#04140a}
+.pl h2{color:#04140a}.pl p{margin:6px 0 0;font-weight:600}.pl .btn{background:#04140a;color:#fff}
+@media(max-width:600px){.pl{grid-template-columns:1fr}}
+footer{padding:28px max(5vw,16px);color:var(--mut);font-size:14px;text-align:center}
+
+/* Instalar */
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;place-items:end center;z-index:10;padding:16px}
+.dlg.on{display:grid}
+.dlg .box{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:22px;max-width:440px;width:100%}
+.dlg ol{padding-left:22px;margin:12px 0 18px}.dlg li{margin:8px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="ph" role="img" aria-label="Foto de los cuatro integrantes de The Parachutes"></div>
+  <div class="in">
+    <div><img class="logo" src="img/logo.png" alt="The Parachutes"><p class="tag">Coldplay Tribute Band · Puerto Rico</p></div>
+    <div class="next" id="next"><div class="d"><b>—</b><span>…</span></div><div><div class="k">Próximo show</div><h3>Cargando…</h3></div></div>
+  </div>
+</header>
+
+<nav class="nav"><a href="#shows">Shows</a><a href="#set">Set en MP3</a><a href="#playlist">Playlist</a><button class="btn g inst" id="inst" hidden>Instalar app</button></nav>
+
+<section class="band" id="shows"><div class="wrap">
+  <div class="hd"><h2>Shows</h2></div>
+  <div id="showList"><div class="empty">Cargando shows…</div></div>
+  <label class="toggle mut"><input type="checkbox" id="showPast"> Ver shows pasados</label>
+</div></section>
+
+<section class="band" id="set"><div class="wrap">
+  <div class="hd"><div><h2>Set en MP3</h2><p class="mut" style="margin:6px 0 0">Las versiones más recientes para ensayar, en el orden del show.</p></div></div>
+  <div id="trkList"><div class="empty">Cargando set…</div></div>
+</div></section>
+
+<section class="band" id="playlist"><div class="wrap">
+  <div class="pl"><div><h2>Playlist en Spotify</h2><p>Las canciones originales del repertorio, para escuchar en el carro.</p></div>
+  <a class="btn" id="plLink" href="https://open.spotify.com/playlist/21TKu9sboTADntc5Sxb3t6" target="_blank" rel="noopener">Abrir en Spotify ↗</a></div>
+</div></section>
+
+<footer>The Parachutes · Coldplay Tribute Band</footer>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT"><div class="box">
+  <h3 id="dlgT" style="font-size:24px">Añadir a tu teléfono</h3>
+  <ol id="dlgSteps"></ol>
+  <button class="btn" id="dlgOk">Entendido</button>
+</div></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const DIA=['dom','lun','mar','mié','jue','vie','sáb'];
+const pd=s=>{const[y,m,d]=String(s||'').split('-').map(Number);return y?new Date(y,m-1,d):null};
+const today=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const t12=t=>{if(!t)return'';let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m||0).padStart(2,'0')+' '+ap};
+const okUrl=u=>/^https:\/\//i.test(u||'');
+let shows=[];
+
+function renderNext(){
+  const t=today();const up=shows.filter(s=>pd(s.fecha)>=t).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  const el=$('#next');
+  if(!up.length){el.innerHTML='<div class="d"><b>—</b><span>sin fecha</span></div><div><div class="k">Próximo show</div><h3>No hay shows confirmados</h3></div>';return}
+  const s=up[0],d=pd(s.fecha),days=Math.round((d-t)/864e5);
+  const cd=days===0?'¡Es hoy!':days===1?'Mañana':'Faltan '+days+' días';
+  el.innerHTML='<div class="d"><b>'+d.getDate()+'</b><span>'+MES[d.getMonth()]+'</span></div><div><div class="k">Próximo show</div><h3>'+esc(s.lugar)+'</h3><div class="mut">'+esc([s.pueblo,DIA[d.getDay()],t12(s.hora)].filter(Boolean).join(' · '))+'</div><div class="cd">'+cd+'</div></div>';
+}
+function renderShows(){
+  renderNext();
+  const t=today(),past=$('#showPast').checked;
+  const list=shows.filter(s=>past||pd(s.fecha)>=t).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  if(!list.length){$('#showList').innerHTML='<div class="empty">No hay shows '+(past?'':'próximos ')+'por ahora.</div>';return}
+  $('#showList').innerHTML=list.map(s=>{const d=pd(s.fecha),isP=d<t;
+    const meta=[s.pueblo&&'<span>'+esc(s.pueblo)+'</span>','<span>'+DIA[d.getDay()]+' '+d.getFullYear()+'</span>',s.hora&&'<span>Show '+esc(t12(s.hora))+'</span>',s.call&&'<span>Call '+esc(t12(s.call))+'</span>'].filter(Boolean).join(' · ');
+    return '<div class="show'+(isP?' past':'')+'"><div class="dt"><b>'+d.getDate()+'</b><span>'+MES[d.getMonth()]+'</span></div><div><h3>'+esc(s.lugar)+'</h3><div class="meta">'+meta+'</div>'+(s.notas?'<div class="nt">'+esc(s.notas)+'</div>':'')+'</div><div class="acts">'+(okUrl(s.mapa)?'<a class="ic" href="'+esc(s.mapa)+'" target="_blank" rel="noopener">Mapa</a>':'')+'</div></div>'}).join('');
+}
+function renderSet(set){
+  if(okUrl(set.playlist))$('#plLink').href=set.playlist;
+  const list=Array.isArray(set.canciones)?set.canciones:[];
+  if(!list.length){$('#trkList').innerHTML='<div class="empty">Todavía no hay MP3 en el set.</div>';return}
+  $('#trkList').innerHTML=list.map((c,i)=>{
+    const local=c.archivo&&/^[\w\-./ ]+\.(mp3|wav|m4a)$/i.test(c.archivo)&&!c.archivo.includes('..');
+    const src=local?encodeURI(c.archivo):'';
+    const link=!src&&okUrl(c.link)?'<a class="ic" href="'+esc(c.link)+'" target="_blank" rel="noopener">Abrir ↗</a>':'';
+    return '<div class="trk"><div class="n">'+(i+1)+'</div><div><h3>'+esc(c.titulo)+'</h3>'+(c.nota?'<div class="sub">'+esc(c.nota)+'</div>':'')+(src?'<audio controls preload="none" src="'+esc(src)+'"></audio>':'')+'</div><div class="acts">'+link+'</div></div>'}).join('');
+}
+$('#showPast').onchange=renderShows;
+
+const get=f=>fetch(f+'?v='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+get('shows.json').then(d=>{shows=(Array.isArray(d)?d:[]).filter(s=>pd(s.fecha));renderShows()}).catch(()=>{$('#showList').innerHTML='<div class="empty">No se pudieron cargar los shows. Revisa tu conexión.</div>';$('#next h3').textContent='Sin conexión'});
+get('set.json').then(renderSet).catch(()=>{$('#trkList').innerHTML='<div class="empty">No se pudo cargar el set.</div>'});
+
+/* Instalar en el teléfono */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(/Macintosh/.test(ua)&&'ontouchend' in document),android=/android/i.test(ua);
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#inst').hidden=false});
+if(!standalone&&(ios||android))$('#inst').hidden=false;
+$('#inst').onclick=async()=>{
+  if(deferred){deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;return}
+  $('#dlgSteps').innerHTML=ios
+    ?'<li>Abre esta página en <b>Safari</b>.</li><li>Toca el botón de <b>compartir</b> (cuadro con flecha hacia arriba).</li><li>Toca <b>“Añadir a pantalla de inicio”</b> y luego <b>Añadir</b>.</li>'
+    :'<li>Abre esta página en <b>Chrome</b>.</li><li>Toca el menú <b>⋮</b> arriba a la derecha.</li><li>Toca <b>“Instalar app”</b> o <b>“Añadir a pantalla principal”</b>.</li>';
+  $('#dlg').classList.add('on');$('#dlgOk').focus()};
+$('#dlgOk').onclick=()=>$('#dlg').classList.remove('on');
+$('#dlg').onclick=e=>{if(e.target.id==='dlg')$('#dlg').classList.remove('on')};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
