@@ -6,7 +6,87 @@
     "lugar": "Nacho Libre",
     "pueblo": "Caguas",
     "mapa": "",
-    "notas": ""
+    "notas": "",
+    "setlist": [
+      {
+        "titulo": "Set I",
+        "items": [
+          {
+            "aviso": "Countdown 5 min · Intro Chaplin (1 min)"
+          },
+          {
+            "cancion": "A Head Full of Dreams"
+          },
+          {
+            "cancion": "Paradise",
+            "nota": "short"
+          },
+          {
+            "cancion": "Charlie Brown",
+            "nota": "short"
+          },
+          {
+            "cancion": "Lovers in Japan",
+            "nota": "short"
+          },
+          {
+            "cancion": "feelslikeimfallinginlove",
+            "nota": "short"
+          },
+          {
+            "cancion": "Talk",
+            "nota": "short"
+          },
+          {
+            "cancion": "Speed of Sound",
+            "nota": "short"
+          },
+          {
+            "aviso": "Interludio short version"
+          },
+          {
+            "cancion": "Higher Power",
+            "nota": "short"
+          },
+          {
+            "cancion": "Adventure of a Lifetime"
+          }
+        ]
+      },
+      {
+        "titulo": "Set II",
+        "items": [
+          {
+            "aviso": "Countdown 5 min"
+          },
+          {
+            "cancion": "My Universe"
+          },
+          {
+            "cancion": "Something Just Like This"
+          },
+          {
+            "cancion": "Medley",
+            "nota": "Fix You / The Scientist / In My Place / Yellow"
+          },
+          {
+            "cancion": "Clocks"
+          },
+          {
+            "cancion": "Viva la Vida"
+          },
+          {
+            "cancion": "Every Teardrop"
+          },
+          {
+            "cancion": "A Sky Full of Stars"
+          },
+          {
+            "aviso": "Outro playback + video"
+          }
+        ]
+      }
+    ]
   },
   {
     "fecha": "2026-12-19",
