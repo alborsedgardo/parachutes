@@ -1,4 +1,15 @@
 {
   "playlist": "https://open.spotify.com/playlist/21TKu9sboTADntc5Sxb3t6",
-  "canciones": []
+  "canciones": [
+    {
+      "titulo": "Nacho Libre · Set I",
+      "nota": "Set completo · 28:35",
+      "archivo": "mp3/nacho-libre-set-1.mp3"
+    },
+    {
+      "titulo": "Nacho Libre · Set II",
+      "nota": "Set completo · 36:47",
+      "archivo": "mp3/nacho-libre-set-2.mp3"
+    }
+  ]
 }
